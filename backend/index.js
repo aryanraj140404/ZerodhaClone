@@ -210,8 +210,17 @@ app.post("/newOrder", async (req, res) => {
   res.send("Order saved!");
 });
 
+mongoose
+  .connect(uri, {
+    family: 4,
+  })
+  .then(() => {
+    console.log("DB started!");
+  })
+  .catch((err) => {
+    console.log("DB connection error:", err);
+  });
+
 app.listen(PORT, () => {
   console.log("App started!");
-  mongoose.connect(uri);
-  console.log("DB started!");
 });
