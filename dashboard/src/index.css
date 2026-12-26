@@ -885,3 +885,10 @@ hr {
 .login-box button { background: #387ed1; color: #fff; border: 0; cursor: pointer; }
 .order-table tr td:last-child { font-size: 0.9rem; }
 .menu-container { min-width: 0; }
+
+/* keep the user's name visible on smaller laptop windows */
+@media (min-width: 769px) and (max-width: 1300px) {
+  .menus li { margin-right: 14px; }
+  .menu-container { padding: 10px; }
+  .profile { margin-left: 8px; white-space: nowrap; }
+}
