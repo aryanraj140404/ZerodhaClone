@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 
 import axios from "axios";
@@ -7,24 +7,30 @@ import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
 
-const BuyActionWindow = ({ uid }) => {
+const BuyActionWindow = ({ uid, mode }) => {
+  const { closeBuyWindow } = useContext(GeneralContext);
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
 
-  const handleBuyClick = () => {
-   axios.post("https://zerodha-backend-arwu.onrender.com/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
-
-    GeneralContext.closeBuyWindow();
+  const handleBuyClick = async () => {
+    if (Number(stockQuantity) <= 0 || Number(stockPrice) <= 0) {
+      alert("Enter a quantity and price above 0");
+      return;
+    }
+    try {
+      await axios.post("https://zerodha-backend-arwu.onrender.com/newOrder", {
+        name: uid,
+        qty: Number(stockQuantity),
+        price: Number(stockPrice),
+        mode,
+      });
+      closeBuyWindow();
+    } catch (err) {
+      alert("Order failed. Please try again.");
+    }
   };
 
-  const handleCancelClick = () => {
-    GeneralContext.closeBuyWindow();
-  };
+  const handleCancelClick = closeBuyWindow;
 
   return (
     <div className="container" id="buy-window" draggable="true">
@@ -55,10 +61,10 @@ const BuyActionWindow = ({ uid }) => {
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
+        <span>{mode} {uid}: ₹{(stockQuantity * stockPrice).toFixed(2)}</span>
         <div>
           <Link className="btn btn-blue" onClick={handleBuyClick}>
-            Buy
+            {mode === "BUY" ? "Buy" : "Sell"}
           </Link>
           <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
             Cancel

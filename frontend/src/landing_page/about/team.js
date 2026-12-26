@@ -8,7 +8,7 @@ function Team() {
       </div>
 
       <div className="row p-5">
-        <div className="col-6 p-5 text-center">
+        <div className="col-12 col-md-6 p-5 text-center">
           <img
             src="https://randomuser.me/api/portraits/men/32.jpg"
             alt="Nithin Kamath"
@@ -19,7 +19,7 @@ function Team() {
           <p className="text-muted">Founder, CEO</p>
         </div>
 
-        <div className="col-6 p-5">
+        <div className="col-12 col-md-6 p-5">
           <p>
             Nithin bootstrapped and founded Zerodha in 2010 to overcome the
             hurdles he faced during his decade long stint as a trader. Today,

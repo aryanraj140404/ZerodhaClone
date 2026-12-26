@@ -844,3 +844,25 @@ hr {
 
 
 
+
+/* Phone layout (kept at the end so it wins) */
+.order-table { overflow-x: auto; }
+@media (max-width: 768px) {
+  .topbar-container { height: auto; flex-direction: column; }
+  .indices-container { width: 100%; padding: 8px; border-right: none; }
+  .menu-container { width: 100%; padding: 4px 10px; }
+  .menus { min-width: 0; flex: 1; }
+  .menus ul { display: flex; overflow-x: auto; padding: 0; margin: 0 8px; white-space: nowrap; }
+  .menus li { margin-right: 16px; }
+  .menus hr, .profile .username { display: none; }
+  .profile { margin-left: 0; }
+  .dashboard-container { height: auto; flex-direction: column; align-items: stretch; }
+  .watchlist-container { width: 100%; max-height: 50vh; }
+  .content { width: 100%; height: auto; padding: 16px; overflow: visible; }
+  .row, .funds { flex-direction: column; align-items: stretch; gap: 12px; }
+  .funds { text-align: center; }
+  .data { width: 100%; }
+  .order-table th, .order-table td { white-space: nowrap; }
+  #buy-window.container { position: fixed; left: 0; bottom: 0; width: 100%; height: auto; padding-bottom: 14px; }
+  .inputs fieldset, .inputs fieldset input { min-width: 0; max-width: 100%; width: 100%; }
+}

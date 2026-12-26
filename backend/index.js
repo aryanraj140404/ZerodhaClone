@@ -17,6 +17,7 @@ const app = express();
 
 app.use(cors());
 app.use(bodyParser.json());
+app.use(require("./auth"));
 
 app.get("/addHoldings", async (req, res) => {
   let tempHoldings = [
@@ -197,6 +198,11 @@ app.get("/allPositions", async (req, res) => {
   res.json(allPositions);
 });
 
+app.get("/allOrders", async (req, res) => {
+  const allOrders = await OrdersModel.find({}).sort({ _id: -1 });
+  res.json(allOrders);
+});
+
 app.post("/newOrder", async (req, res) => {
   let newOrder = new OrdersModel({
     name: req.body.name,
@@ -205,7 +211,7 @@ app.post("/newOrder", async (req, res) => {
     mode: req.body.mode,
   });
 
-  newOrder.save();
+  await newOrder.save();
 
   res.send("Order saved!");
 });

@@ -37,3 +37,4 @@ code {
   border-radius: 10px;
   border: none;
 }
+img { max-width: 100%; height: auto; }

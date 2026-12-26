@@ -10,8 +10,10 @@ const GeneralContext = React.createContext({
 export const GeneralContextProvider = (props) => {
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [selectedStockUID, setSelectedStockUID] = useState("");
+  const [mode, setMode] = useState("BUY");
 
-  const handleOpenBuyWindow = (uid) => {
+  const handleOpenBuyWindow = (uid, orderMode = "BUY") => {
+    setMode(orderMode);
     setIsBuyWindowOpen(true);
     setSelectedStockUID(uid);
   };
@@ -29,7 +31,7 @@ export const GeneralContextProvider = (props) => {
       }}
     >
       {props.children}
-      {isBuyWindowOpen && <BuyActionWindow uid={selectedStockUID} />}
+      {isBuyWindowOpen && <BuyActionWindow key={selectedStockUID + mode} uid={selectedStockUID} mode={mode} />}
     </GeneralContext.Provider>
   );
 };

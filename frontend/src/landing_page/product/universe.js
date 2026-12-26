@@ -10,28 +10,28 @@ function Universe() {
           partner platforms
         </p>
 
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/smallcaseLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Thematic investment platform</p>
         </div>
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/streakLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Algo & strategy platform</p>
         </div>
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/sensibullLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Options trading platform</p>
         </div>
 
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/zfhLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Asset management</p>
         </div>
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/goldenpiLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Bonds trading platform</p>
         </div>
-        <div className="col-4 p-3 mt-5">
+        <div className="col-12 col-md-4 p-3 mt-5">
           <img src="media/images/dittoLogo.png" style={{ height: "40px" }} />
           <p className="text-small text-muted">Insurance</p>
         </div>
