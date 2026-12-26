@@ -1,7 +1,16 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
+const money = (n) => Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 const Summary = () => {
+  const [funds, setFunds] = useState(null);
+
+  useEffect(() => {
+    axios.get("https://zerodha-backend-arwu.onrender.com/funds").then((res) => setFunds(res.data));
+  }, []);
+
+  const show = (key) => (funds ? money(funds[key]) : "...");
   const [holdings, setHoldings] = useState([]);
 
   useEffect(() => {
@@ -27,17 +36,17 @@ const Summary = () => {
 
         <div className="data">
           <div className="first">
-            <h3>3.74k</h3>
+            <h3>{show("cash")}</h3>
             <p>Margin available</p>
           </div>
           <hr />
 
           <div className="second">
             <p>
-              Margins used <span>0</span>{" "}
+              Margins used <span>{show("used")}</span>{" "}
             </p>
             <p>
-              Opening balance <span>3.74k</span>{" "}
+              Opening balance <span>{show("opening")}</span>{" "}
             </p>
           </div>
         </div>

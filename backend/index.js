@@ -38,6 +38,22 @@ const holdingsOf = async (userId) => {
   return Object.values(held).filter((h) => h.qty > 0);
 };
 
+// Every account starts with practice money; buys spend it, sells add it back.
+const OPENING = 100000;
+const cashOf = async (userId) => {
+  const orders = await OrdersModel.find({ userId });
+  return orders.reduce((t, o) => t + (o.mode === "BUY" ? -1 : 1) * o.qty * o.price, OPENING);
+};
+
+app.get("/funds", requireLogin, async (req, res) => {
+  const held = await holdingsOf(req.userId);
+  res.json({
+    opening: OPENING,
+    cash: await cashOf(req.userId),
+    used: held.reduce((t, h) => t + h.avg * h.qty, 0),
+  });
+});
+
 app.get("/allHoldings", requireLogin, async (req, res) => {
   const held = await holdingsOf(req.userId);
   const market = await HoldingsModel.find({}); // sample prices
@@ -73,6 +89,9 @@ app.post("/newOrder", requireLogin, async (req, res) => {
     if (!h || h.qty < qty)
       return res.status(400).json({ message: `You only own ${h ? h.qty : 0} of ${name}.` });
   }
+
+  if (mode === "BUY" && qty * price > (await cashOf(req.userId)))
+    return res.status(400).json({ message: "Not enough funds for this order." });
 
   await OrdersModel.create({ userId: req.userId, name, qty, price, mode });
   res.send("Order saved!");
