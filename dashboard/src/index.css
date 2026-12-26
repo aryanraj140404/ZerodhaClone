@@ -878,3 +878,10 @@ hr {
   .watchlist-container { max-height: 45vh; }
   .watchlist-container canvas { display: none !important; }
 }
+
+.login-box { max-width: 340px; margin: 12vh auto; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.login-box img { width: 56px; margin: 0 auto; }
+.login-box input, .login-box button { padding: 12px; font-size: 1rem; border: 1px solid #ddd; border-radius: 4px; }
+.login-box button { background: #387ed1; color: #fff; border: 0; cursor: pointer; }
+.order-table tr td:last-child { font-size: 0.9rem; }
+.menu-container { min-width: 0; }

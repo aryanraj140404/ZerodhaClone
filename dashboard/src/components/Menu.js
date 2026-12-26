@@ -4,14 +4,9 @@ import { Link } from "react-router-dom";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
-  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
-  };
-
-  const handleProfileClick = (index) => {
-    setIsProfileDropdownOpen(!isProfileDropdownOpen);
   };
 
   const menuClass = "menu";
@@ -90,9 +85,14 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div className="profile" onClick={() => {
+          if (window.confirm("Log out?")) {
+            localStorage.clear();
+            window.location.reload();
+          }
+        }}>
+          <div className="avatar">{(localStorage.getItem("name") || "U")[0].toUpperCase()}</div>
+          <p className="username">{localStorage.getItem("name")}</p>
         </div>
       </div>
     </div>
