@@ -25,6 +25,7 @@ const requireLogin = (req, res, next) => {
     Buffer.from(sig).length === 43 &&
     timingSafeEqual(Buffer.from(sig), Buffer.from(sign(id + "." + expires)));
   if (!good) return res.status(401).json({ message: "Please log in." });
+  req.userId = id;
   next();
 };
 

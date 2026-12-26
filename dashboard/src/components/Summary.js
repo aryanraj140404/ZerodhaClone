@@ -1,6 +1,18 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 const Summary = () => {
+  const [holdings, setHoldings] = useState([]);
+
+  useEffect(() => {
+    axios.get("https://zerodha-backend-arwu.onrender.com/allHoldings").then((res) => setHoldings(res.data));
+  }, []);
+
+  const invested = holdings.reduce((t, s) => t + s.avg * s.qty, 0);
+  const current = holdings.reduce((t, s) => t + s.price * s.qty, 0);
+  const pnl = current - invested;
+  const percent = invested ? ((pnl / invested) * 100).toFixed(2) : "0.00";
+
   return (
     <>
       <div className="username">
@@ -34,13 +46,13 @@ const Summary = () => {
 
       <div className="section">
         <span>
-          <p>Holdings (13)</p>
+          <p>Holdings ({holdings.length})</p>
         </span>
 
         <div className="data">
           <div className="first">
-            <h3 className="profit">
-              1.55k <small>+5.20%</small>{" "}
+            <h3 className={pnl >= 0 ? "profit" : "loss"}>
+              {pnl.toFixed(2)} <small>{percent}%</small>{" "}
             </h3>
             <p>P&L</p>
           </div>
@@ -48,10 +60,10 @@ const Summary = () => {
 
           <div className="second">
             <p>
-              Current Value <span>31.43k</span>{" "}
+              Current Value <span>{current.toFixed(2)}</span>{" "}
             </p>
             <p>
-              Investment <span>29.88k</span>{" "}
+              Investment <span>{invested.toFixed(2)}</span>{" "}
             </p>
           </div>
         </div>

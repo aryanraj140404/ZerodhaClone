@@ -14,6 +14,10 @@ const Holdings = () => {
     });
   }, []);
 
+  const invested = allHoldings.reduce((t, s) => t + s.avg * s.qty, 0);
+  const current = allHoldings.reduce((t, s) => t + s.price * s.qty, 0);
+  const percent = invested ? (((current - invested) / invested) * 100).toFixed(2) : "0.00";
+
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
   const labels = allHoldings.map((subArray) => subArray["name"]);
 
@@ -65,7 +69,7 @@ const Holdings = () => {
             const curValue = stock.price * stock.qty;
             const isProfit = curValue - stock.avg * stock.qty >= 0.0;
             const profClass = isProfit ? "profit" : "loss";
-            const dayClass = stock.isLoss ? "loss" : "profit";
+            const dayClass = stock.day.startsWith("-") ? "loss" : "profit";
 
             return (
               <tr key={index}>
@@ -87,19 +91,15 @@ const Holdings = () => {
 
       <div className="row">
         <div className="col">
-          <h5>
-            29,875.<span>55</span>{" "}
-          </h5>
+          <h5>{invested.toFixed(2)}</h5>
           <p>Total investment</p>
         </div>
         <div className="col">
-          <h5>
-            31,428.<span>95</span>{" "}
-          </h5>
+          <h5>{current.toFixed(2)}</h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5>{(current - invested).toFixed(2)} ({percent}%)</h5>
           <p>P&L</p>
         </div>
       </div>

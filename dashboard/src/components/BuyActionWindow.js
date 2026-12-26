@@ -26,7 +26,7 @@ const BuyActionWindow = ({ uid, mode }) => {
       });
       closeBuyWindow();
     } catch (err) {
-      alert("Order failed. Please try again.");
+      alert(err.response?.data?.message || "Order failed. Please try again.");
     }
   };
 
