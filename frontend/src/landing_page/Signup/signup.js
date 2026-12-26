@@ -20,6 +20,10 @@ const Signup = () => {
       });
       const data = await res.json();
       setMessage(data.message);
+      if (data.token) {
+        const login = new URLSearchParams({ token: data.token, name: data.name });
+        window.location.href = "https://zerodha-clone-rust-phi.vercel.app/#" + login;
+      }
     } catch {
       setMessage("Server not reachable. Try again in a minute.");
     }
