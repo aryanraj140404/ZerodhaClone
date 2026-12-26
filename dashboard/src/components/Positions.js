@@ -1,8 +1,14 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
-import { positions } from "../data/data";
 
 const Positions = () => {
+  const [positions, setPositions] = useState([]);
+
+  useEffect(() => {
+    axios.get("https://zerodha-backend-arwu.onrender.com/allPositions").then((res) => setPositions(res.data));
+  }, []);
+
   return (
     <>
       <h3 className="title">Positions ({positions.length})</h3>
@@ -23,7 +29,7 @@ const Positions = () => {
             const curValue = stock.price * stock.qty;
             const isProfit = curValue - stock.avg * stock.qty >= 0.0;
             const profClass = isProfit ? "profit" : "loss";
-            const dayClass = stock.isLoss ? "loss" : "profit";
+            const dayClass = stock.day.startsWith("-") ? "loss" : "profit";
 
             return (
               <tr key={index}>

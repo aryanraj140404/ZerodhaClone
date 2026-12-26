@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import axios from "axios";
 
+import { watchlist } from "../data/data";
 import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
@@ -10,7 +11,7 @@ import "./BuyActionWindow.css";
 const BuyActionWindow = ({ uid, mode }) => {
   const { closeBuyWindow } = useContext(GeneralContext);
   const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
+  const stockPrice = watchlist.find((s) => s.name === uid)?.price || 0;
 
   const handleBuyClick = async () => {
     if (Number(stockQuantity) <= 0 || Number(stockPrice) <= 0) {
@@ -53,7 +54,7 @@ const BuyActionWindow = ({ uid, mode }) => {
               name="price"
               id="price"
               step="0.05"
-              onChange={(e) => setStockPrice(e.target.value)}
+              readOnly
               value={stockPrice}
             />
           </fieldset>

@@ -10,6 +10,7 @@ const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
 
+const PRICES = require("./prices");
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
@@ -56,10 +57,9 @@ app.get("/funds", requireLogin, async (req, res) => {
 
 app.get("/allHoldings", requireLogin, async (req, res) => {
   const held = await holdingsOf(req.userId);
-  const market = await HoldingsModel.find({}); // sample prices
   res.json(
     held.map(({ last, ...h }) => {
-      const m = market.find((x) => x.name === h.name);
+      const m = PRICES[h.name];
       const price = m ? m.price : last;
       const change = ((price - h.avg) / h.avg) * 100;
       return { ...h, price, net: change.toFixed(2) + "%", day: m ? m.day : "0.00%" };
@@ -67,9 +67,28 @@ app.get("/allHoldings", requireLogin, async (req, res) => {
   );
 });
 
+// Positions are today's trades (India time), netted for each stock.
 app.get("/allPositions", requireLogin, async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.json(allPositions);
+  const IST = 5.5 * 60 * 60 * 1000;
+  const DAY = 24 * 60 * 60 * 1000;
+  const start = Math.floor((Date.now() + IST) / DAY) * DAY - IST;
+  const orders = await OrdersModel.find({ userId: req.userId });
+  const today = {};
+  for (const o of orders.filter((x) => x._id.getTimestamp() >= start)) {
+    const t = today[o.name] || (today[o.name] = { BUY: [0, 0], SELL: [0, 0] });
+    t[o.mode][0] += o.qty;
+    t[o.mode][1] += o.qty * o.price;
+  }
+  res.json(
+    Object.entries(today).flatMap(([name, { BUY, SELL }]) => {
+      const qty = BUY[0] - SELL[0];
+      if (!qty) return [];
+      const [q, value] = qty > 0 ? BUY : SELL;
+      const avg = value / q;
+      const m = PRICES[name] || { price: avg, day: "0.00%" };
+      return [{ product: "CNC", name, qty, avg, price: m.price, day: m.day }];
+    })
+  );
 });
 
 app.get("/allOrders", requireLogin, async (req, res) => {
@@ -83,6 +102,9 @@ app.post("/newOrder", requireLogin, async (req, res) => {
   const price = Number(req.body.price);
   if (!name || !["BUY", "SELL"].includes(mode) || !Number.isInteger(qty) || qty <= 0 || !(price > 0))
     return res.status(400).json({ message: "Enter a whole quantity and a price above 0." });
+
+  if (!PRICES[name] || price !== PRICES[name].price)
+    return res.status(400).json({ message: "Orders must use the current price. Refresh the page." });
 
   if (mode === "SELL") {
     const h = (await holdingsOf(req.userId)).find((x) => x.name === name);

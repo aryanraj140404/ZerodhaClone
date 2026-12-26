@@ -46,5 +46,5 @@ The React apps call the deployed backend. To use a local backend, change the bac
 ## Limitations
 
 - Stock prices and the NIFTY and SENSEX values are sample data.
-- The Positions page shows shared sample data.
+- Orders fill at the sample price. Positions show the current day's trades.
 - Some links on the website are placeholders.
