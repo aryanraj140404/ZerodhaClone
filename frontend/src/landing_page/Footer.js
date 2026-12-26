@@ -6,7 +6,7 @@ function Footer() {
       <div className="container border-top mt-5">
         <div className="row mt-5">
           {/* Column 1: Logo & Copyright */}
-          <div className="col">
+          <div className="col-6 col-md">
             <img
               src="media/images/logo.svg"
               style={{ width: "50%" }}
@@ -18,7 +18,7 @@ function Footer() {
           </div>
 
           {/* Column 2: Company */}
-          <div className="col">
+          <div className="col-6 col-md">
             <p className="fw-bold">Company</p>
             <a href="" className="text-muted d-block mb-2">About</a>
             <a href="" className="text-muted d-block mb-2">Products</a>
@@ -31,7 +31,7 @@ function Footer() {
           </div>
 
           {/* Column 3: Support */}
-          <div className="col">
+          <div className="col-6 col-md">
             <p className="fw-bold">Support</p>
             <a href="" className="text-muted d-block mb-2">Contact</a>
             <a href="" className="text-muted d-block mb-2">Support portal</a>
@@ -41,7 +41,7 @@ function Footer() {
           </div>
 
           {/* Column 4: Account */}
-          <div className="col">
+          <div className="col-6 col-md">
             <p className="fw-bold">Account</p>
             <a href="" className="text-muted d-block mb-2">Open an account</a>
             <a href="" className="text-muted d-block mb-2">Fund transfer</a>

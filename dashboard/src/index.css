@@ -866,3 +866,15 @@ hr {
   #buy-window.container { position: fixed; left: 0; bottom: 0; width: 100%; height: auto; padding-bottom: 14px; }
   .inputs fieldset, .inputs fieldset input { min-width: 0; max-width: 100%; width: 100%; }
 }
+
+/* Phone polish */
+@media (max-width: 768px) {
+  .menus ul { flex-wrap: wrap; overflow: visible; }
+  .menus li { margin-right: 14px; }
+  .menus li p { margin: 8px 0; }
+  .search { box-sizing: border-box; padding-right: 70px; }
+  .list { margin: 0; padding: 0; }
+  .list li { padding: 0 14px; }
+  .watchlist-container { max-height: 45vh; }
+  .watchlist-container canvas { display: none !important; }
+}
